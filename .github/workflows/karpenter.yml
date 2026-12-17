@@ -1,0 +1,28 @@
+name: karpenter
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "terraform/**"
+      - "charts/**"
+      - ".github/workflows/karpenter.yml"
+      - ".github/workflows/_terraform.yml"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Terraform action"
+        type: choice
+        options: [plan, apply, destroy]
+        default: apply
+
+permissions:
+  contents: read
+
+jobs:
+  karpenter:
+    uses: ./.github/workflows/_terraform.yml
+    with:
+      module: terraform
+      action: ${{ github.event_name == 'workflow_dispatch' && inputs.action || 'apply' }}
+    secrets: inherit

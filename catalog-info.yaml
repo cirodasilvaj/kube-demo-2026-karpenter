@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: kube-demo-2026-karpenter
+  description: Karpenter node autoscaling add-on (IRSA, SQS interruption handling, EC2NodeClass & NodePools) for kube-demo-eks
+  annotations:
+    github.com/project-slug: cirodasilvaj/kube-demo-2026-karpenter
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - eks
+    - karpenter
+    - autoscaling
+    - terraform
+    - aws
+spec:
+  type: infrastructure
+  lifecycle: production
+  owner: platform-team
+  system: kube-demo-2026
+  dependsOn:
+    - resource:default/kube-demo-eks

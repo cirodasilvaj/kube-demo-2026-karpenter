@@ -1,0 +1,14 @@
+clusterName: kube-demo-eks
+nodeRoleName: KarpenterNodeRole-kube-demo-eks
+volumeSize: 30Gi
+cpuLimit: "32"
+memoryLimit: 64Gi
+capacityTypes:
+  - spot
+  - on-demand
+instanceCategories:
+  - c
+  - m
+  - r
+  - t
+consolidateAfter: 30s

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: karpenter-nodepools
+description: Karpenter v1 EC2NodeClass and NodePool manifests for kube-demo-eks
+type: application
+version: 0.1.0
+appVersion: "1.15.5"
